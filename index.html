@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>普路托 — im not 117</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Mono:ital@0;1&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #f5f3ef;
+      --surface:  #efece6;
+      --line:     #d9d4cb;
+      --muted:    #a09890;
+      --mid:      #6b6058;
+      --ink:      #1e1c19;
+      --accent:   #3d5a4a;
+      --warm:     #c9a97a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Noto Serif SC', serif;
+      font-weight: 300;
+      min-height: 100vh;
+    }
+
+    /* ── layout ── */
+    .wrapper {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      min-height: 100vh;
+    }
+
+    /* ══════════════════════════════
+       SIDEBAR
+    ══════════════════════════════ */
+    aside {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 52px 36px 40px;
+      border-right: 1px solid var(--line);
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    /* big decorative letter */
+    aside::before {
+      content: 'P';
+      position: absolute;
+      bottom: -40px;
+      right: -20px;
+      font-family: 'Playfair Display', serif;
+      font-size: 260px;
+      font-weight: 700;
+      color: var(--line);
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+      opacity: 0.6;
+    }
+
+    .site-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      line-height: 1.1;
+      animation: fadeIn 0.8s ease both;
+    }
+    .site-sub {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-top: 8px;
+      animation: fadeIn 0.8s 0.1s ease both;
+    }
+
+    .sidebar-divider {
+      width: 28px;
+      height: 1px;
+      background: var(--warm);
+      margin: 28px 0;
+    }
+
+    .sidebar-bio {
+      font-size: 0.82rem;
+      color: var(--mid);
+      line-height: 1.9;
+      animation: fadeIn 0.8s 0.2s ease both;
+    }
+
+    nav {
+      margin-top: auto;
+      padding-top: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      animation: fadeIn 0.8s 0.3s ease both;
+    }
+    nav a {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 7px 10px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: background 0.2s, color 0.2s;
+    }
+    nav a::before {
+      content: '';
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--line);
+      transition: background 0.2s;
+      flex-shrink: 0;
+    }
+    nav a:hover {
+      background: var(--line);
+      color: var(--ink);
+    }
+    nav a:hover::before { background: var(--warm); }
+    nav a.active {
+      color: var(--accent);
+      background: rgba(61,90,74,0.08);
+    }
+    nav a.active::before { background: var(--accent); }
+
+    /* ══════════════════════════════
+       MAIN CONTENT
+    ══════════════════════════════ */
+    main {
+      padding: 52px 56px 80px;
+      max-width: 760px;
+    }
+
+    /* ── page header ── */
+    .page-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 48px;
+      animation: fadeUp 0.7s ease both;
+    }
+    .page-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--mid);
+    }
+    .page-header .date-now {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+    }
+
+    /* ── section label ── */
+    .label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    /* ── featured post ── */
+    .featured {
+      border: 1px solid var(--line);
+      padding: 32px 36px;
+      margin-bottom: 12px;
+      position: relative;
+      background: #fff;
+      animation: fadeUp 0.7s 0.1s ease both;
+      cursor: pointer;
+      transition: border-color 0.25s;
+    }
+    .featured:hover { border-color: var(--warm); }
+    .featured .tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.63rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    .featured h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+    .featured p {
+      font-size: 0.88rem;
+      color: var(--mid);
+      line-height: 1.9;
+    }
+    .featured .meta {
+      margin-top: 20px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+    .featured-corner {
+      position: absolute;
+      top: 0; right: 0;
+      width: 48px; height: 48px;
+      background: var(--warm);
+      opacity: 0.15;
+      clip-path: polygon(100% 0, 0 0, 100% 100%);
+    }
+
+    /* ── post list ── */
+    .post-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-top: 44px;
+    }
+
+    .post-row {
+      display: grid;
+      grid-template-columns: 48px 1fr auto;
+      align-items: start;
+      gap: 0 20px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+      text-decoration: none;
+      color: inherit;
+      transition: background 0.15s;
+      animation: fadeUp 0.6s ease both;
+    }
+    .post-row:first-child { border-top: 1px solid var(--line); }
+    .post-row:hover .row-title { color: var(--accent); }
+
+    .row-num {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--line);
+      padding-top: 2px;
+      text-align: right;
+    }
+    .row-body {}
+    .row-cat {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--warm);
+      margin-bottom: 4px;
+    }
+    .row-title {
+      font-size: 0.96rem;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.5;
+      transition: color 0.2s;
+    }
+    .row-excerpt {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.7;
+    }
+    .row-date {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--muted);
+      white-space: nowrap;
+      padding-top: 4px;
+    }
+
+    .post-row:nth-child(1) { animation-delay: 0.15s; }
+    .post-row:nth-child(2) { animation-delay: 0.22s; }
+    .post-row:nth-child(3) { animation-delay: 0.29s; }
+    .post-row:nth-child(4) { animation-delay: 0.36s; }
+
+    /* ── quote ── */
+    .quote-block {
+      margin-top: 56px;
+      padding: 36px 40px;
+      background: var(--surface);
+      border-left: 2px solid var(--warm);
+      animation: fadeUp 0.7s 0.4s ease both;
+    }
+    .quote-block q {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--ink);
+      line-height: 1.85;
+      quotes: none;
+    }
+    .quote-block cite {
+      display: block;
+      margin-top: 16px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+
+    /* ── animations ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* ── responsive ── */
+    @media (max-width: 700px) {
+      .wrapper { grid-template-columns: 1fr; }
+      aside {
+        position: static;
+        height: auto;
+        padding: 36px 28px 28px;
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+      }
+      aside::before { display: none; }
+      nav { flex-direction: row; flex-wrap: wrap; margin-top: 24px; padding-top: 0; }
+      main { padding: 36px 24px 60px; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- ── SIDEBAR ── -->
+  <aside>
+    <div class="site-name">普路托</div>
+    <div class="site-sub">im not 117</div>
+    <div class="sidebar-divider"></div>
+    <p class="sidebar-bio">今天是2026年5月21日 22:06</p>
+    <nav>
+      <a href="#" class="active">全部</a>
+      <a href="#">日记</a>
+      <a href="#">随记</a>
+      <a href="#">影评</a>
+      <a href="#">摘录</a>
+      <a href="#">图集</a>
+    </nav>
+  </aside>
+
+  <!-- ── MAIN ── -->
+  <main>
+
+    <div class="page-header">
+      <h1>最近的记录</h1>
+      <span class="date-now">2025 · 05</span>
+    </div>
+
+    <!-- featured -->
+    <div class="label">置顶</div>
+    <div class="featured">
+      <div class="featured-corner"></div>
+      <div class="tag">日记</div>
+      <h2>今天的云很好看</h2>
+      <p>下午路过公园，抬头看到那种堆叠很厚的云，边缘是金的。站了很久才走，觉得有些事情说不清楚，但是也不需要说清楚。</p>
+      <div class="meta">2025.05.18</div>
+    </div>
+
+    <!-- list -->
+    <div class="label" style="margin-top: 44px;">所有文章</div>
+    <div class="post-list">
+
+      <a href="#" class="post-row">
+        <span class="row-num">01</span>
+        <div class="row-body">
+          <div class="row-cat">影评</div>
+          <div class="row-title">《请回答1988》：关于那些说不出口的爱</div>
+          <div class="row-excerpt">看完最后一集，窗外刚好开始下雨。</div>
+        </div>
+        <span class="row-date">05.15</span>
+      </a>
+
+      <a href="#" class="post-row">
+        <span class="row-num">02</span>
+        <div class="row-body">
+          <div class="row-cat">摘录</div>
+          <div class="row-title">最近反复读的几句话</div>
+          <div class="row-excerpt">你要相信，世界上真的有人过着你想要的生活。</div>
+        </div>
+        <span class="row-date">05.11</span>
+      </a>
+
+      <a href="#" class="post-row">
+        <span class="row-num">03</span>
+        <div class="row-body">
+          <div class="row-cat">随记</div>
+          <div class="row-title">关于一个人生活这件事</div>
+          <div class="row-excerpt">买了一盆绿萝，放在窗台。早上醒来看到阳光打在叶子上。</div>
+        </div>
+        <span class="row-date">05.07</span>
+      </a>
+
+      <a href="#" class="post-row">
+        <span class="row-num">04</span>
+        <div class="row-body">
+          <div class="row-cat">图集</div>
+          <div class="row-title">四月末的几张照片</div>
+          <div class="row-excerpt">街角、咖啡馆的窗、一棵开花的树。</div>
+        </div>
+        <span class="row-date">04.29</span>
+      </a>
+
+    </div>
+
+    <!-- quote -->
+    <div class="quote-block">
+      <q>有些人只是路过，但路过也是一种温柔。</q>
+      <cite>— 本周摘录</cite>
+    </div>
+
+  </main>
+</div>
+</body>
+</html>
